@@ -66,7 +66,6 @@ const NAV_ITEMS: NavItem[] = [
     label: "Requests",
     href: "/admin/requests",
     icon: ClipboardList,
-    phaseNote: "Phase 3",
   },
   {
     label: "Overview",

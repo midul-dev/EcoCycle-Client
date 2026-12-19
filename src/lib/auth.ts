@@ -19,7 +19,7 @@ if (process.env.NODE_ENV !== "production") {
   globalForMongo.__ecocycleMongoClient = client;
 }
 
-const db = client.db();
+const db = client.db("ecocycle");
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, {
@@ -73,8 +73,5 @@ export const auth = betterAuth({
     }),
   ],
 });
-
-export type Auth = typeof auth;
-
 
 export type Auth = typeof auth;
