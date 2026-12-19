@@ -26,6 +26,9 @@ export const auth = betterAuth({
     client,
   }),
   baseURL: process.env.BETTER_AUTH_URL ?? "http://localhost:3000",
+  trustedOrigins: [process.env.BETTER_AUTH_URL ?? "http://localhost:3000"].filter(
+    Boolean
+  ),
   secret: process.env.BETTER_AUTH_SECRET,
   emailAndPassword: {
     enabled: true,
