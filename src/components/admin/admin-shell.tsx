@@ -48,6 +48,11 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   {
+    label: "Overview",
+    href: "/admin/dashboard",
+    icon: LayoutDashboard,
+  },
+  {
     label: "Categories",
     href: "/admin/categories",
     icon: Tags,
@@ -66,12 +71,6 @@ const NAV_ITEMS: NavItem[] = [
     label: "Requests",
     href: "/admin/requests",
     icon: ClipboardList,
-  },
-  {
-    label: "Overview",
-    href: "/admin/dashboard",
-    icon: LayoutDashboard,
-    phaseNote: "Phase 5",
   },
 ];
 

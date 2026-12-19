@@ -45,17 +45,16 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
+  {
+    label: "Dashboard",
+    href: "/operator/dashboard",
+    icon: LayoutDashboard,
+  },
   { label: "Assigned Requests", href: "/operator/requests", icon: ClipboardList },
   {
     label: "Recycling",
     href: "/operator/recycling",
     icon: Recycle,
-    upcoming: true,
-  },
-  {
-    label: "Dashboard",
-    href: "/operator/dashboard",
-    icon: LayoutDashboard,
     upcoming: true,
   },
 ];
