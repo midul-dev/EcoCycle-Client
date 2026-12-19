@@ -10,6 +10,7 @@ import {
   MapPin,
   UserCheck,
   Ban,
+  CreditCard,
   Loader2,
   Image as ImageIcon,
 } from "lucide-react";
@@ -72,6 +73,7 @@ export default function CustomerRequestDetailPage() {
   const [error, setError] = React.useState<string | null>(null);
   const [cancelOpen, setCancelOpen] = React.useState(false);
   const [isCancelling, setIsCancelling] = React.useState(false);
+  const [isInitiatingPayment, setIsInitiatingPayment] = React.useState(false);
 
   const fetchDetail = React.useCallback(async () => {
     if (!requestId) return;
@@ -115,6 +117,32 @@ export default function CustomerRequestDetailPage() {
     }
   };
 
+  const handlePayNow = async () => {
+    if (!record) return;
+    setIsInitiatingPayment(true);
+    try {
+      const res = await apiFetch<{
+        url: string;
+        sessionId: string;
+        transactionId: string;
+      }>("/payments/init", {
+        method: "POST",
+        body: JSON.stringify({ requestId: record._id }),
+      });
+
+      if (!res.data?.url) {
+        throw new ApiError(502, "Checkout URL was not returned by server");
+      }
+
+      window.location.href = res.data.url;
+    } catch (err) {
+      toast.error(
+        err instanceof ApiError ? err.message : "Could not start payment"
+      );
+      setIsInitiatingPayment(false);
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="space-y-4">
@@ -148,6 +176,10 @@ export default function CustomerRequestDetailPage() {
   }
 
   const canCancel = CANCELLABLE_STATUSES.has(record.requestStatus);
+  const canPay =
+    record.requestStatus === "AWAITING_PAYMENT" &&
+    record.paymentStatus !== "PAID" &&
+    record.finalFee > 0;
 
   return (
     <div className="space-y-6">
@@ -174,16 +206,32 @@ export default function CustomerRequestDetailPage() {
           </p>
         </div>
 
-        {canCancel && (
-          <Button
-            variant="destructive"
-            size="sm"
-            onClick={() => setCancelOpen(true)}
-          >
-            <Ban className="size-4" />
-            Cancel Request
-          </Button>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {canPay && (
+            <Button
+              size="sm"
+              onClick={handlePayNow}
+              disabled={isInitiatingPayment}
+            >
+              {isInitiatingPayment ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <CreditCard className="size-4" />
+              )}
+              Pay Now (৳{record.finalFee.toFixed(2)})
+            </Button>
+          )}
+          {canCancel && (
+            <Button
+              variant="destructive"
+              size="sm"
+              onClick={() => setCancelOpen(true)}
+            >
+              <Ban className="size-4" />
+              Cancel Request
+            </Button>
+          )}
+        </div>
       </div>
 
       <Card>

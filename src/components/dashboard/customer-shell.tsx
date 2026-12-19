@@ -50,7 +50,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
   { label: "Request Pickup", href: "/dashboard/request-pickup", icon: PlusCircle },
   { label: "My Requests", href: "/dashboard/requests", icon: ClipboardList },
-  { label: "Payments", href: "/dashboard/payments", icon: CreditCard, upcoming: true },
+  { label: "Payments", href: "/dashboard/payments", icon: CreditCard },
   { label: "Profile", href: "/dashboard/profile", icon: User },
 ];
 
